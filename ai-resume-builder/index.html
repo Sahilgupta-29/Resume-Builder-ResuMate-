@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResuMate AI — Professional Resume & Portfolio Builder</title>
+  <meta name="description" content="Build stunning resumes and portfolios in minutes. Multiple templates, AI-powered suggestions, and instant PDF download." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- ═══════════════ PAGE LOADER ═══════════════ -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading ResuMate</div>
+  </div>
+
+  <!-- ═══════════════ SCROLL PROGRESS ═══════════════ -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <i class="fas fa-bolt"></i>
+        <span>Resu<strong>Mate</strong></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#builder">Builder</a></li>
+        <li><a href="#portfolio-section">Portfolio</a></li>
+      </ul>
+      <div id="navAuthArea">
+        <button class="nav-cta" onclick="scrollToBuilder()">Get Started <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO SECTION ═══════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <canvas id="particleCanvas"></canvas>
+      <div class="floating-shape shape-1"></div>
+      <div class="floating-shape shape-2"></div>
+      <div class="floating-shape shape-3"></div>
+      <div class="floating-shape shape-4"></div>
+      <div class="floating-shape shape-5"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-sparkles"></i> AI-Powered Resume Builder
+      </div>
+      <h1>Build Your Professional<br /><span class="gradient-text">Resume & Portfolio</span><br />in Minutes</h1>
+      <p class="hero-subtitle">
+        Fill out a simple form, choose a stunning template, and download your polished resume as PDF.
+        Your personal portfolio website is generated automatically — no coding required.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary btn-lg" onclick="scrollToBuilder()">
+          <i class="fas fa-rocket"></i> Start Building
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-play"></i> See Features
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-number" data-target="4">0</span><span class="stat-label">Templates</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-number" data-target="100">0</span><span class="stat-label">% Free</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-number" data-target="60">0</span><span class="stat-label">Sec Build</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FEATURES ═══════════════ -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Features</span>
+        <h2>Everything You Need to <span class="gradient-text">Stand Out</span></h2>
+        <p>Powerful tools to create professional resumes and portfolios effortlessly.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-up">
+          <div class="card-glow"></div>
+          <div class="feature-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+          <h3>AI Suggestions</h3>
+          <p>Get intelligent content suggestions to make your resume stand out from the crowd.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="100">
+          <div class="card-glow"></div>
+          <div class="feature-icon"><i class="fas fa-palette"></i></div>
+          <h3>4 Pro Templates</h3>
+          <p>Choose from Classic, Modern, Minimal, or Creative designs — each crafted for impact.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="200">
+          <div class="card-glow"></div>
+          <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
+          <h3>PDF Download</h3>
+          <p>Export your resume as a pixel-perfect PDF ready for recruiters in one click.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="300">
+          <div class="card-glow"></div>
+          <div class="feature-icon"><i class="fas fa-globe"></i></div>
+          <h3>Portfolio Generator</h3>
+          <p>Automatically generate a personal portfolio webpage from the same data.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="400">
+          <div class="card-glow"></div>
+          <div class="feature-icon"><i class="fas fa-mobile-screen"></i></div>
+          <h3>Mobile Friendly</h3>
+          <p>Build and preview your resume on any device — phone, tablet, or desktop.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-delay="500">
+          <div class="card-glow"></div>
+          <div class="feature-icon"><i class="fas fa-floppy-disk"></i></div>
+          <h3>Auto-Save</h3>
+          <p>Your progress is saved automatically. Come back anytime to continue editing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ BUILDER SECTION ═══════════════ -->
+  <section class="builder" id="builder" style="display:none;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Builder</span>
+        <h2>Create Your <span class="gradient-text">Resume</span></h2>
+        <p>Fill in your details step by step. We'll handle the rest.</p>
+      </div>
+
+      <!-- Progress Steps -->
+      <div class="progress-bar-container">
+        <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-steps">
+          <div class="progress-step active" data-step="1"><div class="step-circle">1</div><span>Personal</span></div>
+          <div class="progress-step" data-step="2"><div class="step-circle">2</div><span>Education</span></div>
+          <div class="progress-step" data-step="3"><div class="step-circle">3</div><span>Skills</span></div>
+          <div class="progress-step" data-step="4"><div class="step-circle">4</div><span>Experience</span></div>
+          <div class="progress-step" data-step="5"><div class="step-circle">5</div><span>Projects</span></div>
+          <div class="progress-step" data-step="6"><div class="step-circle">6</div><span>Extras</span></div>
+        </div>
+      </div>
+
+      <!-- Form Container -->
+      <div class="form-wrapper">
+        <form id="resumeForm" autocomplete="off">
+
+          <!-- STEP 1: Personal Info -->
+          <div class="form-step active" id="step-1">
+            <div class="step-header"><h3><i class="fas fa-user"></i> Personal Information</h3><p>Tell us about yourself.</p></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="fullName" placeholder="" required />
+              </div>
+              <div class="form-group">
+                <label for="jobTitle">Professional Title <span class="req">*</span></label>
+                <input type="text" id="jobTitle" placeholder="" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" placeholder="" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" placeholder="" />
+              </div>
+              <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" placeholder="" />
+              </div>
+              <div class="form-group">
+                <label for="linkedin">LinkedIn URL</label>
+                <input type="url" id="linkedin" placeholder="" />
+              </div>
+              <div class="form-group">
+                <label for="github">GitHub URL</label>
+                <input type="url" id="github" placeholder="" />
+              </div>
+              <div class="form-group">
+                <label for="website">Personal Website</label>
+                <input type="url" id="website" placeholder="" />
+              </div>
+              <div class="form-group full-width">
+                <label for="summary">Professional Summary <span class="req">*</span></label>
+                <div class="textarea-wrapper">
+                  <textarea id="summary" rows="4" placeholder="" required></textarea>
+                  <button type="button" class="ai-btn" onclick="enhanceText('summary')" title="Enhance with AI">
+                    <i class="fas fa-wand-magic-sparkles"></i> AI Enhance
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Education -->
+          <div class="form-step" id="step-2">
+            <div class="step-header"><h3><i class="fas fa-graduation-cap"></i> Education</h3><p>Add your academic background.</p></div>
+            <div id="educationEntries">
+              <div class="entry-card" data-index="0">
+                <div class="entry-header"><span class="entry-number">Education #1</span><button type="button" class="remove-entry-btn hidden" onclick="removeEntry(this,'educationEntries')"><i class="fas fa-trash"></i></button></div>
+                <div class="form-grid">
+                  <div class="form-group"><label>Degree <span class="req">*</span></label><input type="text" class="edu-degree" placeholder="" required /></div>
+                  <div class="form-group"><label>Institution <span class="req">*</span></label><input type="text" class="edu-institution" placeholder="" required /></div>
+                  <div class="form-group"><label>Duration</label><input type="text" class="edu-year" placeholder="" /></div>
+                  <div class="form-group"><label>GPA / Grade</label><input type="text" class="edu-gpa" placeholder="" /></div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-entry-btn" onclick="addEducation()"><i class="fas fa-plus"></i> Add Another Education</button>
+          </div>
+
+          <!-- STEP 3: Skills -->
+          <div class="form-step" id="step-3">
+            <div class="step-header"><h3><i class="fas fa-code"></i> Skills</h3><p>List your technical and soft skills.</p></div>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="technicalSkills">Technical Skills <span class="req">*</span></label>
+                <div class="tag-input-wrapper" id="techSkillsWrapper">
+                  <div class="tags-container" id="techSkillsTags"></div>
+                  <input type="text" id="technicalSkills" placeholder="" />
+                </div>
+                <small class="form-hint">Press <kbd>Enter</kbd> or <kbd>,</kbd> to add a skill</small>
+              </div>
+              <div class="form-group full-width">
+                <label for="softSkills">Soft Skills</label>
+                <div class="tag-input-wrapper" id="softSkillsWrapper">
+                  <div class="tags-container" id="softSkillsTags"></div>
+                  <input type="text" id="softSkills" placeholder="" />
+                </div>
+                <small class="form-hint">Press <kbd>Enter</kbd> or <kbd>,</kbd> to add a skill</small>
+              </div>
+              <div class="form-group full-width">
+                <label for="languages">Languages</label>
+                <div class="tag-input-wrapper" id="languagesWrapper">
+                  <div class="tags-container" id="languagesTags"></div>
+                  <input type="text" id="languages" placeholder="" />
+                </div>
+                <small class="form-hint">Press <kbd>Enter</kbd> or <kbd>,</kbd> to add a language</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: Experience -->
+          <div class="form-step" id="step-4">
+            <div class="step-header"><h3><i class="fas fa-briefcase"></i> Work Experience</h3><p>Showcase your professional journey.</p></div>
+            <div id="experienceEntries">
+              <div class="entry-card" data-index="0">
+                <div class="entry-header"><span class="entry-number">Experience #1</span><button type="button" class="remove-entry-btn hidden" onclick="removeEntry(this,'experienceEntries')"><i class="fas fa-trash"></i></button></div>
+                <div class="form-grid">
+                  <div class="form-group"><label>Company <span class="req">*</span></label><input type="text" class="exp-company" placeholder="" required /></div>
+                  <div class="form-group"><label>Role / Title <span class="req">*</span></label><input type="text" class="exp-role" placeholder="" required /></div>
+                  <div class="form-group"><label>Duration</label><input type="text" class="exp-duration" placeholder="" /></div>
+                  <div class="form-group"><label>Location</label><input type="text" class="exp-location" placeholder="" /></div>
+                </div>
+                <div class="form-group full-width">
+                  <label>Description</label>
+                  <div class="textarea-wrapper">
+                    <textarea class="exp-description" rows="3" placeholder=""></textarea>
+                    <button type="button" class="ai-btn" onclick="enhanceTextarea(this)" title="Enhance with AI"><i class="fas fa-wand-magic-sparkles"></i> AI</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-entry-btn" onclick="addExperience()"><i class="fas fa-plus"></i> Add Another Experience</button>
+          </div>
+
+          <!-- STEP 5: Projects -->
+          <div class="form-step" id="step-5">
+            <div class="step-header"><h3><i class="fas fa-diagram-project"></i> Projects</h3><p>Highlight your best work.</p></div>
+            <div id="projectEntries">
+              <div class="entry-card" data-index="0">
+                <div class="entry-header"><span class="entry-number">Project #1</span><button type="button" class="remove-entry-btn hidden" onclick="removeEntry(this,'projectEntries')"><i class="fas fa-trash"></i></button></div>
+                <div class="form-grid">
+                  <div class="form-group"><label>Project Name <span class="req">*</span></label><input type="text" class="proj-name" placeholder="" required /></div>
+                  <div class="form-group"><label>Technologies</label><input type="text" class="proj-tech" placeholder="" /></div>
+                  <div class="form-group full-width"><label>Project Link</label><input type="url" class="proj-link" placeholder="" /></div>
+                </div>
+                <div class="form-group full-width">
+                  <label>Description</label>
+                  <div class="textarea-wrapper">
+                    <textarea class="proj-description" rows="3" placeholder=""></textarea>
+                    <button type="button" class="ai-btn" onclick="enhanceTextarea(this)" title="Enhance with AI"><i class="fas fa-wand-magic-sparkles"></i> AI</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-entry-btn" onclick="addProject()"><i class="fas fa-plus"></i> Add Another Project</button>
+          </div>
+
+          <!-- STEP 6: Certs & Achievements -->
+          <div class="form-step" id="step-6">
+            <div class="step-header"><h3><i class="fas fa-award"></i> Certifications & Achievements</h3><p>Add any certifications and notable achievements.</p></div>
+            <h4 class="sub-section-title"><i class="fas fa-certificate"></i> Certifications</h4>
+            <div id="certEntries">
+              <div class="entry-card" data-index="0">
+                <div class="entry-header"><span class="entry-number">Certification #1</span><button type="button" class="remove-entry-btn hidden" onclick="removeEntry(this,'certEntries')"><i class="fas fa-trash"></i></button></div>
+                <div class="form-grid cols-3">
+                  <div class="form-group"><label>Certification Name</label><input type="text" class="cert-name" placeholder="" /></div>
+                  <div class="form-group"><label>Issuing Organization</label><input type="text" class="cert-issuer" placeholder="" /></div>
+                  <div class="form-group"><label>Year</label><input type="text" class="cert-year" placeholder="" /></div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-entry-btn" onclick="addCertification()"><i class="fas fa-plus"></i> Add Another Certification</button>
+
+            <h4 class="sub-section-title" style="margin-top:2rem;"><i class="fas fa-trophy"></i> Achievements</h4>
+            <div id="achievementEntries">
+              <div class="entry-card" data-index="0">
+                <div class="entry-header"><span class="entry-number">Achievement #1</span><button type="button" class="remove-entry-btn hidden" onclick="removeEntry(this,'achievementEntries')"><i class="fas fa-trash"></i></button></div>
+                <div class="form-group full-width">
+                  <label>Achievement</label>
+                  <input type="text" class="ach-description" placeholder="" />
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-entry-btn" onclick="addAchievement()"><i class="fas fa-plus"></i> Add Another Achievement</button>
+          </div>
+
+        </form>
+
+        <!-- Form Navigation -->
+        <div class="form-navigation">
+          <button class="btn btn-outline" id="prevBtn" onclick="prevStep()" style="visibility:hidden;">
+            <i class="fas fa-arrow-left"></i> Previous
+          </button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ RESUME PREVIEW SECTION ═══════════════ -->
+  <section class="preview-section" id="preview-section" style="display:none;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Preview</span>
+        <h2>Your <span class="gradient-text">Resume</span></h2>
+        <p>Choose a template and preview your resume. Download as PDF when you're ready.</p>
+      </div>
+
+      <!-- Template Selector -->
+      <div class="template-selector">
+        <div class="template-option active" data-template="classic" onclick="selectTemplate('classic')">
+          <div class="template-preview-thumb classic-thumb"><i class="fas fa-file-lines"></i></div>
+          <span>Classic</span>
+        </div>
+        <div class="template-option" data-template="modern" onclick="selectTemplate('modern')">
+          <div class="template-preview-thumb modern-thumb"><i class="fas fa-table-columns"></i></div>
+          <span>Modern</span>
+        </div>
+        <div class="template-option" data-template="minimal" onclick="selectTemplate('minimal')">
+          <div class="template-preview-thumb minimal-thumb"><i class="fas fa-minus"></i></div>
+          <span>Minimal</span>
+        </div>
+        <div class="template-option" data-template="creative" onclick="selectTemplate('creative')">
+          <div class="template-preview-thumb creative-thumb"><i class="fas fa-paintbrush"></i></div>
+          <span>Creative</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="preview-actions">
+        <button class="btn btn-outline" onclick="goBackToForm()"><i class="fas fa-pen"></i> Edit Details</button>
+        <button class="btn btn-primary" onclick="downloadPDF()"><i class="fas fa-download"></i> Download PDF</button>
+        <button class="btn btn-accent" onclick="showPortfolio()"><i class="fas fa-globe"></i> View Portfolio</button>
+      </div>
+
+      <!-- Resume Preview -->
+      <div class="resume-preview-wrapper">
+        <div class="resume-preview" id="resumePreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PORTFOLIO SECTION ═══════════════ -->
+  <section class="portfolio-section" id="portfolio-section" style="display:none;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Portfolio</span>
+        <h2>Your <span class="gradient-text">Portfolio</span></h2>
+        <p>A personal website generated from your resume data.</p>
+      </div>
+      <div class="preview-actions">
+        <button class="btn btn-outline" onclick="hidePortfolio()"><i class="fas fa-arrow-left"></i> Back to Resume</button>
+        <button class="btn btn-primary" onclick="downloadPortfolioHTML()"><i class="fas fa-download"></i> Download as HTML</button>
+      </div>
+      <div class="portfolio-preview-wrapper">
+        <iframe id="portfolioFrame" class="portfolio-frame"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <i class="fas fa-bolt"></i> Resu<strong>Mate</strong>
+        </div>
+        <p>Built with passion. Your data stays in your browser — always private.</p>
+        <div class="footer-links">
+          <a href="#hero">Home</a>
+          <a href="#features">Features</a>
+          <a href="#builder">Builder</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ResuMate AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMessage"></span></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script src="./js/app.js"></script>
+  <script src="./js/form.js"></script>
+  <script src="./js/templates.js"></script>
+  <script src="./js/portfolio.js"></script>
+  <script src="./js/pdf.js"></script>
+  <script src="./js/animations.js"></script>
+</body>
+</html>
